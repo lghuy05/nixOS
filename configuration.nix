@@ -50,10 +50,16 @@
   # Enable sound.
   # services.pulseaudio.enable = true;
   # OR
-  # services.pipewire = {
-  #   enable = true;
-  #   pulse.enable = true;
-  # };
+  services.pipewire = {
+    enable = true;
+    pulse.enable = true;
+  };
+
+  fonts.packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    nerd-fonts.jetbrains-mono
+  ];
 
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
@@ -71,15 +77,34 @@
      ];
    };
 
-  # programs.firefox.enable = true;
-
+  programs.firefox.enable = true;
+  programs.niri.enable = true;
+  services.greetd = {
+     enable = true;
+     settings.default_session = {
+        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --cmd niri-session";
+	user = "greeter";
+     };
+  };
+	
+  hardware.bluetooth = { 
+     enable = true;
+     powerOnBoot = true;
+  };
+  services.blueman.enable = true;
+  xdg.portal.enable = true;
+	
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
    environment.systemPackages = with pkgs; [
      git
      neovim
-     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-     wget
+     kitty
+     fuzzel
+     waybar
+     wl-clipboard
+     brightnessctl
+     pavucontrol
    ];
 
   # Some programs need SUID wrappers, can be configured further or are
