@@ -10,6 +10,7 @@
 		userEmail = "luonggiahuy1909@gmail.com";
 	};
 	programs.neovim.enable = true;
+	xdg.configFile."nvim".source = ./nvim;
 	home.packages = with pkgs; [
 		ripgrep
 		fd
