@@ -6,13 +6,56 @@
 	programs.home-manager.enable = true;
 	programs.git = {
 		enable = true;
-		userName = "lghuy05";
-		userEmail = "luonggiahuy1909@gmail.com";
+		settings = {
+			user = {
+				name = "lghuy05";
+				email = "luonggiahuy1909@gmail.com";
+			};
+		};
 	};
-	programs.neovim.enable = true;
-	xdg.configFile."nvim".source = ./nvim;
+	# programs.neovim.enable = true;
+	# xdg.configFile."nvim".source = ./nvim;
 	home.packages = with pkgs; [
-		ripgrep
-		fd
+
+	    # Core CLI
+	    curl
+	    wget
+	    unzip
+	    zip
+	    tree
+	    jq
+	    ripgrep
+	    fd
+	    fzf
+	    bat
+	    eza
+	    zoxide
+	    btop
+
+	    # Terminal and Git
+	    tmux
+	    gh
+	    lazygit
+	    
+	    #Languages
+	    go
+	    gcc
+	    gnumake
+	    python3
+	    nodejs_24
+	    pkg-config
+
+	    #Formatting /LSp 
+	    tree-sitter
+
+	    #Networking
+	    dig
+	    inetutils
+	    
+	    #Nix development
+	    nixd
+	    nixfmt
+	    nix-output-monitor
+	    nix-tree
 	];
 }

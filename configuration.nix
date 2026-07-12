@@ -37,7 +37,7 @@
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
 
-
+  virtualisation.docker.enable = true;
   
 
   # Configure keymap in X11
@@ -70,7 +70,8 @@
      description = "Yui";
      extraGroups = [ 
                 "networkmanager"
-		"wheel"
+		            "wheel"
+                "docker"
 	]; # Enable ‘sudo’ for the user.
      packages = with pkgs; [
        tree
@@ -82,7 +83,7 @@
   services.greetd = {
      enable = true;
      settings.default_session = {
-        command = "${pkgs.greetd.tuigreet}/bin/tuigreet --cmd niri-session";
+        command = "${pkgs.tuigreet}/bin/tuigreet --cmd niri-session";
 	user = "greeter";
      };
   };
