@@ -14,10 +14,10 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "nixos-btw"; # Define your hostname.
+  # networking.hostName = "nixos-btw"; # Define your hostname.
 
   # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
+  # networking.networkmanager.enable = true;
 
   # Set your time zone.
   time.timeZone = "Asia/Ho_Chi_Minh";
@@ -25,7 +25,21 @@
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
+  #
+  networking = {
+    networkmanager = {
+      enable = true;
+      dns = "none";
+    };
 
+    useDHCP = false;
+    dhcpcd.enable = false;
+
+    nameservers = [
+      "8.8.8.8"
+      "8.8.4.4"
+    ];
+  };
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
   # console = {
@@ -38,7 +52,18 @@
   # services.xserver.enable = true;
 
   virtualisation.docker.enable = true;
-  
+
+
+
+  nixpkgs.config.allowUnfree = true;
+
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    localNetworkGameTransfers.openFirewall = true;
+  };
+
+  programs.gamemode.enable = true;
 
   # Configure keymap in X11
   # services.xserver.xkb.layout = "us";
@@ -53,6 +78,8 @@
   services.pipewire = {
     enable = true;
     pulse.enable = true;
+    alsa.enable = true;
+    alsa.support32Bit = true;
   };
 
   fonts.packages = with pkgs; [
@@ -79,6 +106,10 @@
    };
 
   programs.firefox.enable = true;
+  programs.fzf = {
+      keybindings = true;
+      fuzzyCompletion = true;
+  };
   programs.niri.enable = true;
   services.greetd = {
      enable = true;
@@ -92,12 +123,24 @@
      enable = true;
      powerOnBoot = true;
   };
+  security.rtkit.enable = true;
   services.blueman.enable = true;
-  xdg.portal.enable = true;
+  xdg.portal = {
+    enable = true;
+
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gnome
+      xdg-desktop-portal-gtk
+    ];
+  };
+
+  # Helps Chromium/Electron apps use native Wayland
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 	
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
    environment.systemPackages = with pkgs; [
+     obs-studio
      git
      neovim
      kitty
@@ -106,7 +149,79 @@
      wl-clipboard
      brightnessctl
      pavucontrol
+     kind
+     kubectl
+     k9s
+     kubernetes-helm
+     xwayland-satellite
+    kdePackages.dolphin
+    kdePackages.qtsvg       # Prevent missing/blank icons
+    kdePackages.kio-extras  # SFTP and extra filesystem support
+    kdePackages.ark         # Extract/create archives
    ];
+  services.flatpak.enable = true;
+
+  systemd.services.flatpak-repo = {
+    wantedBy = [ "multi-user.target" ];
+    path = [ pkgs.flatpak ];
+    script = ''
+      flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+    '';
+  };
+
+
+   services.power-profiles-daemon.enable = false;
+
+   services.tlp = {
+    enable = true;
+
+    settings = {
+      START_CHARGE_THRESH_BAT0 = 40;
+      STOP_CHARGE_THRESH_BAT0 = 80;
+    };
+   };
+
+  programs.starship = {
+    enable = true;
+
+    settings = {
+      add_newline = true;
+
+      format = "$username$hostname$directory$git_branch$git_status$character";
+
+      username = {
+        show_always = true;
+        format = "[$user]($style)";
+      };
+
+      hostname = {
+        ssh_only = false;
+        format = "[@$hostname]($style) ";
+      };
+
+      directory = {
+        truncation_length = 3;
+        truncate_to_repo = true;
+        format = "[$path]($style) ";
+      };
+
+      git_branch = {
+        symbol = " ";
+        format = "on [$symbol$branch]($style) ";
+      };
+
+      git_status = {
+        format = "[$all_status$ahead_behind]($style) ";
+      };
+
+      character = {
+        success_symbol = "[❯](bold green)";
+        error_symbol = "[❯](bold red)";
+      };
+    };
+  };
+
+
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

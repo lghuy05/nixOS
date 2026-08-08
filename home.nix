@@ -17,6 +17,10 @@
 	# xdg.configFile."nvim".source = ./nvim;
 	home.packages = with pkgs; [
 
+      nodejs_24
+      #wallpapers
+      swaybg
+
 	    # Core CLI
 	    curl
 	    wget
@@ -36,6 +40,7 @@
 	    tmux
 	    gh
 	    lazygit
+      lazydocker
 	    
 	    #Languages
 	    go
@@ -57,5 +62,14 @@
 	    nixfmt
 	    nix-output-monitor
 	    nix-tree
+
+      #personal apps
+      vesktop
+      chromium
+
+      v4l-utils
+
+      fastfetch
+      nerd-fonts.jetbrains-mono
 	];
 }
